@@ -1,0 +1,13 @@
+variant,task,version,rows,f1_average,f1,roc_auc,precision,recall
+score,credit category movement,before,1875,macro,0.445886,0.808650,0.465980,0.714384
+score,credit category movement,after,1875,macro,0.533634,0.810175,0.540275,0.534288
+core,loan repayment difficulty (core),before,46127,positive_class,0.228344,0.670450,0.156244,0.424006
+core,loan repayment difficulty (core),after,46127,positive_class,0.231661,0.674506,0.160980,0.412997
+expanded,loan repayment difficulty (expanded),before,46127,positive_class,0.229920,0.675495,0.154718,0.447368
+expanded,loan repayment difficulty (expanded),after,46127,positive_class,0.230874,0.679217,0.160546,0.410849
+external,loan repayment difficulty (external scores),before,46127,positive_class,0.286621,0.740567,0.227237,0.388024
+external,loan repayment difficulty (external scores),after,46127,positive_class,0.293003,0.743103,0.220138,0.437970
+card,next-month card default (core),before,4283,positive_class,0.556098,0.790798,0.516772,0.601901
+card,next-month card default (core),after,4283,positive_class,0.555230,0.790541,0.516833,0.599789
+card_ratio,next-month card default (ratios),before,4283,positive_class,0.550047,0.781641,0.493703,0.620908
+card_ratio,next-month card default (ratios),after,4283,positive_class,0.548308,0.783318,0.511905,0.590285

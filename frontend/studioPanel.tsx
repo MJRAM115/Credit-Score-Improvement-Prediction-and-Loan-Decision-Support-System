@@ -1,7 +1,7 @@
 import React from 'react'
 import {createRoot} from 'react-dom/client'
-import {App} from './studio/web/main'
-import styles from './studio/web/style.css'
+import {App} from '../studio/web/main'
+import styles from '../studio/web/style.css'
 const dialog=document.createElement('dialog')
 dialog.style.cssText='width:min(1080px,96vw);max-height:94vh;padding:0;border:0;border-radius:16px;background:#eff4f3'
 document.body.append(dialog)

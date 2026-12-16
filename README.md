@@ -1,4 +1,31 @@
 # Credit Score Improvement Prediction and Loan Decision Support System
+## Integrated AI/ML application
+
+The root Dockerfile builds the signed-in React workspace, Node authentication gateway and Python FastAPI inference service. See [RELEASE.md](RELEASE.md) for the build, architecture and verification steps. The six prediction routes use the Python service in the integrated Docker image. Firebase handles authentication and private record storage.
+
+Run `npm ci`, `npm run typecheck` and `npm run build` to build the web assets. Generated bundles and standalone HTML are created locally. Research reports are retained as documentation used by the app.
+
+**Trained model file:** [`models/models.json`](models/models.json) contains the fitted trees for the six model variants, each with an original and a tuned version. The [Python model module](models/credit_model.py) loads this JSON for FastAPI and command line predictions. To regenerate it and the local `.joblib` training checkpoints, follow the [reproduction guide](research/README.md).
+
+## Project structure
+
+| Folder | Contents |
+|---|---|
+| [`backend/`](backend/) | Node.js gateway for Firebase-authenticated requests |
+| [`frontend/`](frontend/) | React workspace and the connected and offline web app source |
+| [`studio/`](studio/) | FastAPI inference service and local research interface |
+| [`configs/`](configs/) | Sample Firebase web configuration |
+| [`data/raw/`](data/raw/) | Dataset download instructions and input paths |
+| [`notebooks/`](notebooks/) | Exploratory analysis of prepared datasets |
+| [`models/`](models/) | Exported Histogram Gradient Boosting models and Python evaluator |
+| [`src/`](src/) and [`research/`](research/) | Data preparation, experiments, training and local prediction commands |
+| [`metrics/`](metrics/) and [`results/`](results/) | Aggregate holdout export script and machine-readable results |
+| [`plots/`](plots/) | Credit category confusion matrix generated from the holdout results |
+| [`predictions/`](predictions/) | Reproducible outputs for fictional profiles |
+| [`reports/`](reports/) and [`tests/`](tests/) | Research reports and automated application checks |
+
+The React workspace starts from [`frontend/shell.tsx`](frontend/shell.tsx). The root `server.js` launches the gateway, and `npm run build` bundles both web app modes.
+
 ## Model studio and Python research pipeline
 
 This branch adds a local React and TypeScript research interface backed by FastAPI. The original Node and Firebase application below remains available. The studio consumes the same exported trees. Use fictional examples only. It operates separately from user accounts and does not access Firestore.
@@ -37,7 +64,7 @@ From the repository root with Node.js 24, run
     npm ci
     npm run build
 
-Open the generated Module_18.html for the offline demo. Rebuild after changing the source. No Firebase setup is needed for this demo.
+Open the generated Module_18.html for the offline demo. Rebuild after changing the source. No Firebase setup is needed for this demo. On Windows, `run.bat` installs dependencies, builds and opens the offline demo. On macOS or Linux, use `./run.sh` and open the generated file.
 
 ## Module 18 · Integration and security testing
 
@@ -73,7 +100,7 @@ Open Module_18.html in a current browser with JavaScript enabled. The Offline de
 
 ### Connected application
 
-After the build, cloud mode requires a Firebase project with email and password authentication, Firestore and reviewed Firestore rules. Copy web-config.example.json to web-config.json and fill in your Firebase web app settings. Keep credentials outside the repository. To use your configured project, run
+After the build, cloud mode requires a Firebase project with email and password authentication, Firestore and reviewed Firestore rules. Copy configs/firebase-web.example.json to web-config.json and fill in your Firebase web app settings. Keep credentials outside the repository. To use your configured project, run
 
     npm run cloud
 
@@ -97,8 +124,8 @@ The calculator uses fixed monthly reducing balances with no fees or taxes. Extra
 
 ### Build and checks
 
-- Run node tests/calculations.js for missing months, year boundaries, movement, payment timing and model filters. progress.js implements the dashboard.
-- app.js and style.css define the common UI. demo.js uses the bundled calculation library. connected.js uses Firebase and the authenticated API. npm run build produces both versions, including Module_18.html, index.html and client.js. Do not open index.html directly.
+- Run node tests/calculations.js for missing months, year boundaries, movement, payment timing and model filters. `frontend/progress.js` implements the dashboard.
+- `frontend/app.jsx` and `frontend/style.css` define the common UI. `frontend/demo.js` uses the bundled calculation library. `frontend/connected.js` uses Firebase and the authenticated API. npm run build produces both versions, including Module_18.html, index.html and client.js. Do not open index.html directly.
 - lib contains the calculation engine and exported trees. reports contains the source reports. The project does not require the earlier M01–M17 folders to run.
 - tests/offline.json and tests/connected.json record Chromium checks at 1366 and 390 pixels. tests/access.json records expected HTTP results. Tests use emulator identities, never live users. Real verification email delivery and authenticated writes to the cloud have not been exercised.
 - Use Python 3.12 with pypdf, Playwright and Chromium for optional UI checks. Run python tests/browser.py for offline checks. Set CHROME_BIN only for a custom browser binary. From a Bash shell with the app stopped run npx --yes firebase-tools@15.40.0 emulators:exec --project demo-credit-lab --only auth,firestore "bash tests/run.sh" for the connected tests.

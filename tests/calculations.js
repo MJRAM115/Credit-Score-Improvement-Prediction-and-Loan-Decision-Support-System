@@ -1,4 +1,4 @@
-const {summarise,trends,example}=require('../progress');
+const {summarise,trends,example}=require('../frontend/progress');
 const assert=require('node:assert/strict');
 const {months,rows}=example();
 assert.equal(summarise([]),null);

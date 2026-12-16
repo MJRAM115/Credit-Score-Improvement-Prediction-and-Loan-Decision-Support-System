@@ -1,0 +1,44 @@
+name: Windows launcher smoke test
+
+on:
+  push:
+    paths:
+      - "run.bat"
+      - "build.js"
+      - "package.json"
+      - "package-lock.json"
+      - "frontend/**"
+      - ".github/workflows/windows-smoke.yml"
+  pull_request:
+    paths:
+      - "run.bat"
+      - "build.js"
+      - "package.json"
+      - "package-lock.json"
+      - "frontend/**"
+      - ".github/workflows/windows-smoke.yml"
+
+jobs:
+  windows-launcher:
+    runs-on: windows-latest
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Run Windows launcher
+        shell: cmd
+        run: call run.bat
+
+      - name: Confirm app build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "Module_18.html")) {
+            throw "run.bat did not produce Module_18.html"
+          }
+          Write-Host "Windows launcher completed and Module_18.html exists."

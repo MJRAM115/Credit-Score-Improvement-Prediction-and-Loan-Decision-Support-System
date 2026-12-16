@@ -57,6 +57,17 @@ Keep this unauthenticated research service on loopback. It accepts engineered nu
 
 A classroom application for comparing repayment plans, exploring credit category changes and reviewing loan risk estimates. Use fictional profiles only. The models do not issue official credit scores or lending decisions.
 
+## Scope and claims
+
+- The credit-improvement target is movement among dataset credit categories. It is not a numerical CIBIL score or a forecast of CIBIL points gained.
+- The repayment and card-default models are separate experiments on separate public benchmark datasets. They are not a single unified borrower model and the application does not ingest live bank transactions or mobile-usage data.
+- Loan-risk probabilities and study thresholds are educational estimates. They do not approve or reject applications, establish eligibility, or replace a lender's review.
+- What-if views are model simulations, not causal evidence or guaranteed, personalized credit-improvement advice. Grouped Shapley explanations describe differences from a selected reference profile; they do not show what will happen if a person changes a financial behavior.
+- Holdout results are retrospective because earlier baseline experiments had already examined that holdout. They are not independent external validation. Performance on Indian CIBIL applicants, subgroup fairness, and real-world outcome calibration have not been established.
+- Current monitoring reports process-level request counts, latency, average estimates and explanation residuals. Its counters reset on restart and it cannot measure accuracy or drift without later outcome labels.
+
+These limits are part of the project scope. Do not describe the prototype as a live CIBIL scoring engine, a mobile-transaction analyzer, or an automatic loan decision system.
+
 ## Quick start
 
 From the repository root with Node.js 24, run

@@ -2,7 +2,9 @@ FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --include=dev --ignore-scripts --no-audit
-COPY tsconfig.json styles.d.ts *.js *.jsx *.tsx *.html *.css openapi.json ./
+COPY tsconfig.json build.js server.js openapi.json ./
+COPY frontend frontend
+COPY backend backend
 COPY lib lib
 COPY models/models.json models/models.json
 COPY reports reports
@@ -17,6 +19,7 @@ COPY studio/requirements.txt studio/
 RUN pip install --no-cache-dir -r studio/requirements.txt && node --version
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/index.html /app/client.js /app/server.js ./
+COPY backend backend
 COPY lib lib
 COPY models models
 COPY reports reports

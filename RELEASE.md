@@ -18,7 +18,7 @@ From the repository root with Docker installed run
 
 The Docker smoke workflow builds the root image and starts the gateway and FastAPI with a fictional Firebase configuration. It verifies the gateway health response and integrated configuration without signing into Firebase.
 
-On Render use the Docker runtime, the repository root, health check /healthz and FIREBASE_WEB_CONFIG containing the four public Firebase web app fields in web-config.example.json. Render supplies RENDER_EXTERNAL_HOSTNAME and PORT. Never provide a service account key to the web client. The health check reads the model identifier from the internal Python service.
+On Render use the Docker runtime, the repository root, health check /healthz and FIREBASE_WEB_CONFIG containing the four public Firebase web app fields in configs/firebase-web.example.json. Render supplies RENDER_EXTERNAL_HOSTNAME and PORT. Never provide a service account key to the web client. The health check reads the model identifier from the internal Python service.
 
 For local testing install the dependencies from the repository README, studio/requirements.txt and httpx. In a shell at the repository root run
 

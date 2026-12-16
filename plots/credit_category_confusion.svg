@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="432" viewBox="0 0 720 432" role="img" aria-label="Credit category movement confusion matrix">
+  <rect width="720" height="432" fill="white"/>
+  <g font-family="Arial,sans-serif" font-size="18" fill="#1c1c1c">
+    <text x="38" y="44" font-size="30" font-weight="bold">Credit category movement</text>
+    <text x="38" y="74">Tuned model on 1,875 held-out cases</text>
+    <text x="446" y="403" text-anchor="middle">Predicted outcome</text>
+    <text x="46" y="249" transform="rotate(-90 46 249)" text-anchor="middle">Actual outcome</text>
+    <rect x="224" y="123" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="298" y="173" fill="#1c1c1c" font-size="26" font-weight="bold" text-anchor="middle">71</text>
+<rect x="372" y="123" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="446" y="173" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">79</text>
+<rect x="520" y="123" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="594" y="173" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">0</text>
+<rect x="224" y="205" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="298" y="255" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">105</text>
+<rect x="372" y="205" width="148" height="82" fill="#353535" stroke="#666"/>
+<text x="446" y="255" fill="#fff" font-size="26" font-weight="bold" text-anchor="middle">1,405</text>
+<rect x="520" y="205" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="594" y="255" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">69</text>
+<rect x="224" y="287" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="298" y="337" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">0</text>
+<rect x="372" y="287" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="446" y="337" fill="#1c1c1c" font-size="26" font-weight="normal" text-anchor="middle">111</text>
+<rect x="520" y="287" width="148" height="82" fill="#f4f4f4" stroke="#666"/>
+<text x="594" y="337" fill="#1c1c1c" font-size="26" font-weight="bold" text-anchor="middle">35</text>
+<text x="298" y="110" text-anchor="middle">Decline</text>
+<text x="207" y="171" text-anchor="end">Decline</text>
+<text x="446" y="110" text-anchor="middle">Unchanged</text>
+<text x="207" y="253" text-anchor="end">Unchanged</text>
+<text x="594" y="110" text-anchor="middle">Improve</text>
+<text x="207" y="335" text-anchor="end">Improve</text>
+  </g>
+</svg>

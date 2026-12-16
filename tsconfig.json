@@ -1,1 +1,1 @@
-{"compilerOptions":{"noEmit":true,"strict":true,"jsx":"react-jsx","module":"ESNext","moduleResolution":"Bundler","target":"ES2022","skipLibCheck":true},"include":["*.tsx","styles.d.ts","studio/web/main.tsx"]}
+{"compilerOptions":{"noEmit":true,"strict":true,"jsx":"react-jsx","module":"ESNext","moduleResolution":"Bundler","target":"ES2022","skipLibCheck":true},"include":["frontend/*.tsx","frontend/styles.d.ts","studio/web/main.tsx"]}

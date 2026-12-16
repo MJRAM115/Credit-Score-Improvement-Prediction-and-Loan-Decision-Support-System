@@ -2,7 +2,7 @@ import React from "react";
 import { paint, Table } from "./views";
 const { wire, drawer: menu } = require("./interaction");
 const { dashboard } = require("./progressView");
-const spec = require("./openapi.json").paths;
+const spec = require("../openapi.json").paths;
 const $ = (id) => document.getElementById(id),
   pct = (x) => (100 * x).toFixed(2) + "%",
   pp = (x) => (x > 0 ? "+" : "") + (x * 100).toFixed(2) + " pp",

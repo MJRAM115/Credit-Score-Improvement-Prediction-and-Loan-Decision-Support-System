@@ -45,3 +45,6 @@ Module_18.html
 /data/raw/*
 !/data/raw/README.md
 .ipynb_checkpoints/
+
+# Published aggregate benchmark results
+!/results/holdout_metrics.csv

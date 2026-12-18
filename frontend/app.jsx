@@ -426,6 +426,19 @@ function renderPrediction(d, e, review) {
       <article>
         <small>{title.toUpperCase()}</small>
         <h2>{head}</h2>
+        {key === "difficulty" && (
+          <div className={"notice" + (a.flag || b.flag ? " warning" : "")} id="loanDecision">
+            <strong>Simulated loan decision · {a.flag !== b.flag
+              ? "Manual Review"
+              : a.flag ? "Rejected" : "Approved"}</strong>
+            <p>{a.flag !== b.flag
+              ? "Only one estimate reaches its study cutoff. A person should review the case."
+              : a.flag
+                ? "Both estimates meet or exceed their study cutoffs."
+                : "Both estimates are below their study cutoffs."}</p>
+            Classroom simulation only. A lender must determine actual eligibility.
+          </div>
+        )}
         <Evidence model={d.model} />
         {pair(
           tile("Original · " + labels[key], pct(a.probability[key])),

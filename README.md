@@ -68,6 +68,24 @@ A classroom application for comparing repayment plans, exploring credit category
 
 These limits are part of the project scope. Do not describe the prototype as a live CIBIL scoring engine, a mobile-transaction analyzer, or an automatic loan decision system.
 
+## Linked borrower study
+
+[Offline research script](research/linked_cohort.py) for a separate cohort with observed numerical scores and historical lender decisions. This experiment has no measured results yet. The three public benchmarks have incompatible identifiers. Never join them by row number or by matching financial amounts.
+
+Install the research requirements and run from the repository root with three private CSV files outside the checkout.
+
+    python research/linked_cohort.py /private/train.csv /private/validation.csv /private/future.csv
+
+Each file needs this header and one complete application per borrower across the study.
+
+    borrower_key,as_of,score_now,income,monthly_debt,utilisation_pct,delay_days,score_90d,approved
+
+Use a stable pseudonymous key, YYYY-MM-DD application date and only information available before the decision. Use monthly income and obligations in a common currency, utilisation from 0 to 100 and signed days late. Supply authorised observations from the same bureau at application and 90 days later (300–900), including declined applicants. Encode the recorded lender decision as 1 for approved or 0 for declined. Include both classes in every period. Resolve missing follow-up and document selection bias before interpreting results.
+
+The script rejects repeated borrowers and overlapping outcome windows. Validation selects between a zero-change baseline and boosted regression by mean absolute error in points. It selects classifier weights and a threshold by macro F1. The later file opens only after selection. Keep it under separate control until the pipeline is frozen. Archive the output hashes and commit ID. Once examined, retire that file from future confirmation studies. Code cannot detect prior inspection elsewhere.
+
+Historical approval patterns may reproduce lender bias. The study issues no decisions and does not change the deployed models. Its results would apply only to the supplied cohort. The application displays the existing retrospective F1 comparison for each benchmark.
+
 ## Quick start
 
 From the repository root with Node.js 24, run

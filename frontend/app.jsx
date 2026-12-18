@@ -372,6 +372,24 @@ function home(d) {
     </>
   );
 }
+const benchmark = require("../research/holdout.json");
+function Evidence({ model }) {
+  const { before, after } = benchmark[model];
+  const source = model === "score" ? "Credit Score Classification"
+    : model.startsWith("card") ? "UCI credit cards" : "Home Credit";
+  const [low, high] = benchmark[model].paired_f1_change_95pct;
+  return <details>
+    <summary>{source} · Retrospective {model === "score" ? "macro" : "positive-class"} F1
+      {" "}{before.f1.toFixed(4)} → {after.f1.toFixed(4)} (original → candidate)</summary>
+    <p>{after.n.toLocaleString("en-IN")} records. Candidate ROC AUC {after.auc.toFixed(4)}.
+      {" "}The 95% paired bootstrap interval for the F1 change runs from {low.toFixed(4)} to {high.toFixed(4)}.
+      {low <= 0 && high >= 0 ? " The interval includes zero, so a gain is uncertain." : ""}</p>
+    <p>Earlier experiments used these records. Performance on new Indian applicants remains unknown.
+      {model === "score" ? " The target is category movement. The data contain no CIBIL point changes."
+        : " Study thresholds cannot determine loan eligibility."}</p>
+  </details>;
+}
+
 function renderPrediction(d, e, review) {
   const score = d.model === "score",
     key = score
@@ -408,6 +426,7 @@ function renderPrediction(d, e, review) {
       <article>
         <small>{title.toUpperCase()}</small>
         <h2>{head}</h2>
+        <Evidence model={d.model} />
         {pair(
           tile("Original · " + labels[key], pct(a.probability[key])),
           tile("Candidate · " + labels[key], pct(b.probability[key])),

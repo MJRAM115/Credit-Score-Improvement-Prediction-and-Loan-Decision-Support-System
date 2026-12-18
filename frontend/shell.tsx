@@ -2,7 +2,24 @@ import React from 'react'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
 function Workspace(){return <>
-<div id="signin" hidden><section className="intro"><div className="brand"><b><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" fill="none"><path d="M4 19L11 12L14 15L21 5M13 5H21V12"/></svg></b> Credit Lab</div><h1>Credit Score Improvement Prediction and Loan Decision Support System</h1><p>Explore category changes, review repayment risk and compare loan plans.</p></section>
+<style>{`
+#signin > .welcome {grid-column:1/-1;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#102e3c;color:white;padding:clamp(26px,8vw,130px)}
+#signin:has(#guest[hidden]) > .welcome {display:none}
+.welcome h1 {color:white;font:normal clamp(32px,5vw,72px)/1.08 Georgia,serif;max-width:24ch;margin:24px 0}
+.welcome p {color:#d5e2eb;max-width:60ch;margin:0 0 28px}
+.welcome button {background:#a6f4dd;color:#10353b;padding:14px 22px}
+`}</style>
+<div id="signin" hidden>
+<section className="welcome" aria-label="Welcome">
+  <strong style={{color:"#a6f4dd"}}>Credit Lab</strong>
+  <h1>Credit Score Improvement Prediction and Loan Decision Support System</h1>
+  <p>Explore how a credit category might change, simulate a loan review and compare monthly payments. Use fictional data for this academic demo.</p>
+  <button type="button" onClick={() => {
+    document.getElementById("email")?.focus({preventScroll:true})
+    document.querySelector("#signin .login")?.scrollIntoView({block:"center"})
+  }}>Sign in or create an account →</button>
+</section>
+<section className="intro"><div className="brand"><b><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" fill="none"><path d="M4 19L11 12L14 15L21 5M13 5H21V12"/></svg></b> Credit Lab</div><h1>Credit Score Improvement Prediction and Loan Decision Support System</h1><p>Explore category changes, review repayment risk and compare loan plans.</p></section>
 <div className="login"><small id="mode"></small><p id="loginStatus" role="status" style={{overflowWrap:"anywhere",fontWeight:600}}></p><section id="guest"><h2>Sign in to your workspace</h2><form id="credentials"><label>Email<input type="email" id="email" required autoComplete="email"/></label><label>Password<input type="password" id="password" required autoComplete="current-password"/></label><div className="actions"><button className="primary" id="login">Sign in</button><button id="register" type="button">Create account</button><button type="button" id="reset">Reset password</button></div></form><p className="muted" id="help"></p></section>
 <section id="pending" hidden><h2>Confirm your email</h2><p id="instructions"></p><div className="actions"><button className="primary" id="refresh">I verified my email</button><button id="resend">Resend link</button><button id="back">Sign out</button></div></section></div></div>
 <div id="message" role="status" hidden></div>

@@ -4,6 +4,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --include=dev --ignore-scripts --no-audit
 COPY tsconfig.json build.js server.js openapi.json ./
 COPY frontend frontend
+COPY research/holdout.json research/holdout.json
 COPY backend backend
 COPY lib lib
 COPY models/models.json models/models.json
